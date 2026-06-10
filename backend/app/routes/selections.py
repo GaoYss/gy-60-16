@@ -28,4 +28,4 @@ def save_selection():
 
     selection = {"code": code, "photoIds": photo_ids, "count": len(photo_ids)}
     SELECTIONS.insert(0, selection)
-    return jsonify({"message": "选片已保存", "selection": selection})
+    return jsonify({"message": "选片已保存", "selection": selection, "delivery": delivery})

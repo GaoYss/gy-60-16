@@ -33,6 +33,8 @@ export function DeliveryWorkspace({ deliveries, onDeliveriesChange }) {
   async function submitSelection() {
     const result = await saveSelection({ code: delivery.code, photoIds: selectedIds });
     setMessage(result.message);
+    setDelivery(result.delivery);
+    setSelectedIds(result.delivery.photos.filter((photo) => photo.selected).map((photo) => photo.id));
     const summary = await getDeliveries();
     onDeliveriesChange(summary);
   }
